@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Siddhi Sarkari Job Portal</title>
+  <meta name="theme-color" content="#1565c0">
+  <link rel="icon" href="data:,">
+  <style>
+    :root{--bg:#eef5fd;--surface:#fff;--navy:#0b2a55;--blue:#1565c0;--muted:#64748b;--line:#d6e4f3;--shadow:0 6px 0 #b9d0ea,0 14px 24px #0b2a5524}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--navy);padding-bottom:86px}
+    header{background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;padding:18px 16px 20px;border-radius:0 0 26px 26px;box-shadow:0 8px 0 #091d3a}
+    .brand,.tools,.row{display:flex;align-items:center}.brand{justify-content:space-between}.brand h1{margin:0;font-size:1.25rem}.brand small{display:block;opacity:.8}.tools{gap:8px}
+    .tool{border:0;border-radius:10px;padding:8px 10px;background:#ffffff28;color:#fff;font-weight:700;cursor:pointer}
+    #search{width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px 15px;font-size:1rem;color:var(--navy);box-shadow:0 5px 0 #091d3a}
+    main{max-width:900px;margin:auto;padding:14px}.section{display:none}.section.active{display:block}
+    h2{font-size:1.12rem;margin:14px 4px 9px}.notice{background:var(--surface);border:1px dashed var(--blue);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:.88rem}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.stat{background:var(--surface);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}.stat b{display:block;color:var(--blue);font-size:1.35rem}.stat span{color:var(--muted);font-size:.78rem}
+    .grid{display:grid;gap:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+    .card h3{margin:7px 0 3px;font-size:1rem}.org{color:var(--muted);font-size:.86rem}.badge{display:inline-block;padding:3px 9px;border-radius:99px;background:#e4f1ff;color:var(--blue);font-size:.75rem;font-weight:800}.badge.closed{background:#edf0f4;color:#687385}
+    .meta{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0;font-size:.84rem}.meta span{display:block;color:var(--muted);font-size:.72rem}.countdown{color:var(--blue);font-weight:800;font-size:.84rem}
+    .row{gap:8px;flex-wrap:wrap;margin-top:10px}.btn{border:0;border-radius:12px;padding:9px 12px;text-decoration:none;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--navy);font-size:.84rem}.btn.ghost{background:var(--surface);color:var(--blue);border:1px solid var(--line);box-shadow:0 4px 0 var(--line)}
+    .chips{display:flex;gap:7px;overflow-x:auto;padding:3px 2px 8px}.chip{flex:none;border:0;border-radius:99px;padding:8px 12px;background:var(--surface);box-shadow:0 3px 0 var(--line);font-weight:700}.chip.active{background:var(--blue);color:#fff}
+    .list{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.item{display:block;padding:12px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.item:last-child{border:0}.item b{display:block}.item small{color:var(--muted)}
+    nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);box-shadow:0 -5px 18px #0b2a551c;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+    nav button{border:0;background:none;color:var(--muted);font-weight:700;font-size:.72rem;cursor:pointer}.navico{display:grid;place-items:center;width:32px;height:32px;margin:auto;border-radius:10px;background:var(--bg)}nav button.active{color:var(--blue)}nav button.active .navico{background:var(--blue);color:#fff}
+    @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div><h1 id="title">Siddhi Sarkari Job</h1><small id="tagline">सत्यापित सरकारी नौकरी की जानकारी</small></div><div class="tools"><button class="tool" id="lang">EN</button></div></div>
+    <input id="search" type="search" placeholder="सरकारी नौकरी खोजें">
+  </header>
+  <main>
+    <section class="section active" id="home">
+      <div class="notice" id="notice">इस सूची की जांच तिथि: 25 Dec 2026। आवेदन से पहले आधिकारिक नोटिफिकेशन देखें।</div>
+      <div class="stats"><div class="stat"><b id="total">4</b><span>भर्तियां</span></div><div class="stat"><b id="openCount">3</b><span>खुली</span></div><div class="stat"><b id="examCount">1</b><span>परीक्षा तिथि</span></div></div>
+      <h2>खुली भर्तियां</h2><div class="grid" id="homeGrid"></div>
+    </section>
+    <section class="section" id="jobs">
+      <h2>सभी सरकारी भर्तियां</h2><div class="chips" id="filters"></div><div class="grid" id="jobGrid"></div>
+    </section>
+    <section class="section" id="results">
+      <h2>परीक्षा परिणाम</h2><div class="list" id="resultList"></div>
+    </section>
+    <section class="section" id="study">
+      <h2>अध्ययन सामग्री</h2><div class="list">
+        <a class="item" href="https://ncert.nic.in" target="_blank" rel="noopener"><b>NCERT पाठ्यपुस्तकें</b><small>कक्षा 6–12 की मुफ्त आधिकारिक किताबें</small></a>
+        <a class="item" href="https://upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener"><b>UPSC पिछले वर्ष के प्रश्नपत्र</b><small>आधिकारिक PDF संग्रह</small></a>
+        <a class="item" href="https://ssc.gov.in" target="_blank" rel="noopener"><b>SSC परीक्षा सामग्री</b><small>नोटिस, सिलेबस और पिछले परिणाम</small></a>
+      </div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-go="home"><span class="navico">⌂</span><br>होम</button>
+    <button data-go="jobs"><span class="navico">▤</span><br>भर्तियां</button>
+    <button data-go="results"><span class="navico">✓</span><br>परिणाम</button>
+    <button data-go="study"><span class="navico">◎</span><br>पढ़ाई</button>
+  </nav>
+  <script>
+    const today=new Date("2026-12-25");
+    const jobs=[
+      {title:"Cyber Security Expert (संविदा)",org:"इंडिया पोस्ट पेमेंट्स बैंक (IPPB)",posts:"7",qual:"B.Tech/B.E, MCA, M.Tech; साइबर सुरक्षा अनुभव",last:"2026-12-25",cat:"केंद्र सरकार",site:"https://ippbonline.bank.in/web/ippb/current-openings",notif:"IPPB/CO/HR/RECT/2026-27/02"},
+      {title:"Officer Grade A (General)",org:"भारतीय रिज़र्व बैंक (RBI)",posts:"40",qual:"Graduate (नोटिफिकेशन देखें)",last:"2026-12-24",cat:"बैंकिंग",site:"https://rbi.org.in",notif:"RBISB/BA/03/2026-27"},
+      {title:"Apprentice (12 महीने का प्रशिक्षण)",org:"जम्मू एंड कश्मीर बैंक",posts:"614",qual:"Graduate; J&K/Ladakh domicile",last:"2026-12-26",cat:"अप्रेंटिस",site:"https://apprenticeshipindia.gov.in",notif:"JKB/HR/Rectt/2026-523"},
+      {title:"Manager – AI Engineer & Company Secretariat",org:"बैंक ऑफ बड़ौदा",posts:"105",qual:"B.Tech/B.E, MCA, M.Tech / CS / CA",last:"2026-12-28",cat:"बैंकिंग",site:"https://www.bankofbaroda.bank.in",notif:"BOB/HRM/REC/ADVT/2026/22"}
+    ];
+    const results=[
+      ["SSC Stenographer C & D — CBT Result","Staff Selection Commission","2026-12-23","https://ssc.gov.in"],
+      ["SSC Delhi Police Constable — Final Result","Staff Selection Commission","2026-12-21","https://ssc.gov.in"],
+      ["CAT 2026 — Scorecard","IIM Indore","2026-12-23","https://iimcat.ac.in"],
+      ["RRB Junior Engineer CBT 1 — Result","Railway Recruitment Board","2026-12-21","https://rrb.indianrailways.gov.in"],
+      ["CTET December 2026 — Result Awaited","CBSE","अभी घोषित नहीं","https://ctet.nic.in"]
+    ];
+    let filter="सभी",query="";
+    const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("hi-IN",{day:"numeric",month:"short",year:"numeric"});
+    const open=j=>new Date(j.last+"T23:59:59")>=today;
+    const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    function card(j){
+      const days=Math.ceil((new Date(j.last)-today)/864e5);
+      return `<article class="card"><span class="badge ${open(j)?"":"closed"}">${open(j)?"आवेदन खुले हैं":"आवेदन बंद"}</span><h3>${esc(j.title)}</h3><div class="org">${esc(j.org)}</div><div class="meta"><div><span>पद</span>${j.posts}</div><div><span>योग्यता</span>${esc(j.qual)}</div><div><span>अंतिम तिथि</span>${fmt(j.last)}</div><div><span>नोटिफिकेशन</span>${esc(j.notif)}</div></div><div class="countdown">${open(j)?(days===0?"आज अंतिम दिन":days+" दिन बाकी"):"अंतिम तिथि समाप्त"}</div><div class="row"><a class="btn" href="${j.site}" target="_blank" rel="noopener">आवेदन/Official</a></div></article>`;
+    }
+    function renderJobs(){
+      const arr=jobs.filter(j=>(filter==="सभी"||j.cat===filter)&&[j.title,j.org,j.qual,j.notif].join(" ").toLowerCase().includes(query.toLowerCase()));
+      document.querySelector("#jobGrid").innerHTML=arr.map(card).join("")||'<div class="notice">कोई भर्ती नहीं मिली</div>';
+    }
+    function renderHome(){document.querySelector("#homeGrid").innerHTML=jobs.filter(open).map(card).join("")}
+    function renderFilters(){document.querySelector("#filters").innerHTML=["सभी","केंद्र सरकार","बैंकिंग","अप्रेंटिस"].map(f=>`<button class="chip ${f===filter?"active":""}" data-filter="${f}">${f}</button>`).join("")}
+    function renderResults(){document.querySelector("#resultList").innerHTML=results.map(r=>`<a class="item" href="${r[3]}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><small>${esc(r[1])} · ${r[2]=="अभी घोषित नहीं"?r[2]:fmt(r[2])}</small></a>`).join("")}
+    document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.querySelector("#"+b.dataset.go).classList.add("active");document.querySelectorAll("[data-go]").forEach(n=>n.classList.remove("active"));b.classList.add("active");window.scrollTo(0,0)});
+    document.querySelector("#filters").onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;renderFilters();renderJobs()}};
+    document.querySelector("#search").oninput=e=>{query=e.target.value;if(query){document.querySelector('[data-go="jobs"]').click()}renderJobs()};
+    document.querySelector("#lang").onclick=()=>{const en=document.querySelector("#lang").textContent==="EN";document.querySelector("#lang").textContent=en?"हिं":"EN";document.documentElement.lang=en?"en":"hi";document.querySelector("#tagline").textContent=en?"Verified government job information":"सत्यापित सरकारी नौकरी की जानकारी"};
+    renderFilters();renderJobs();renderHome();renderResults();
+  </script>
+</body>
+</html>
